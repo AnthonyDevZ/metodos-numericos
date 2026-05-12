@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iterative System Solver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="lang-switch">
+                <button id="btn-en" class="lang-btn active">EN</button>
+                <button id="btn-es" class="lang-btn">ES</button>
+            </div>
+            <h1>Num<span class="highlight">Solve</span></h1>
+            <p id="subtitle">Iterative Solver for Linear Equation Systems</p>
+        </header>
+
+        <main>
+            <section class="card config-section">
+                <h2 id="config_title">Configuration</h2>
+                <div class="controls">
+                    <div class="input-group">
+                        <label for="matrix-size" id="config_vars">Variables (n):</label>
+                        <input type="number" id="matrix-size" value="4" min="2" max="10">
+                    </div>
+                    <div class="input-group">
+                        <label for="num-iterations" id="config_iters">Iterations:</label>
+                        <input type="number" id="num-iterations" value="3" min="1" max="100">
+                    </div>
+                    <button id="btn-generate" class="btn primary">Generate Matrix</button>
+                    <button id="btn-load-example" class="btn secondary">Load Example</button>
+                </div>
+            </section>
+
+            <section class="card matrix-section">
+                <h2 id="system_title">System of Equations</h2>
+                <div class="matrix-container">
+                    <div id="equation-grid" class="equation-grid"></div>
+                </div>
+                
+                <h3 class="initial-vector-title" id="initial_vector">Initial Vector (x₀)</h3>
+                <div id="initial-vector-grid" class="initial-vector-grid"></div>
+
+                <div class="action-buttons">
+                    <button id="btn-solve-jacobi" class="btn action">Solve with Jacobi</button>
+                    <button id="btn-solve-gauss" class="btn action">Solve with Gauss-Seidel</button>
+                </div>
+            </section>
+
+            <section id="results-section" class="card results-section hidden">
+                <h2 id="results_title">Results</h2>
+                <div class="tabs">
+                    <button class="tab active" data-tab="tab-jacobi" id="tab_jacobi">Jacobi Method</button>
+                    <button class="tab" data-tab="tab-gauss" id="tab_gauss">Gauss-Seidel Method</button>
+                </div>
+                <div class="tab-content-container">
+                    <div id="tab-jacobi" class="tab-content active"></div>
+                    <div id="tab-gauss" class="tab-content"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
